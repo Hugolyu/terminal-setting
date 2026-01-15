@@ -1,0 +1,15 @@
+# Backup files
+*.backup.*
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Local
+.local/

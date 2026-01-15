@@ -1,0 +1,35 @@
+# ========== 全局 ==========
+add_newline = true
+
+format = """
+$time   $conda$git_branch   [   🔬 R 4.5.2  ](fg:#abb2bf bg:#3b4048)
+$directory
+$character
+"""
+
+# ========== 时间胶囊 ==========
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = "[   🕐 $time  ](fg:#abb2bf bg:#3b4048)"
+
+# ========== conda 胶囊 ==========
+[conda]
+disabled = false
+ignore_base = true
+format = "[   🐍 $environment  ](fg:#abb2bf bg:#2d3139)"
+
+# ========== git 胶囊 ==========
+[git_branch]
+format = "[   🌱 $branch  ](fg:#abb2bf bg:#2d3139)"
+
+# ========== 路径胶囊 ==========
+[directory]
+format = "[   📂 $path  ](fg:#61afef bg:#3b4048)"
+truncation_length = 3
+truncation_symbol = "~/"
+
+# ========== 输入符 ==========
+[character]
+success_symbol = "➜ "
+error_symbol = "➜ "

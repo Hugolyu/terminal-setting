@@ -1,0 +1,17 @@
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+[user]
+	name = Hugo_lyu
+	email = 78303705+Hugolyu@users.noreply.github.com
+[safe]
+	directory = /opt/homebrew
+	directory = /opt/homebrew
+	directory = /opt/homebrew
+	directory = /opt/homebrew
+[http]
+	postBuffer = 20000000
+[init]
+	defaultBranch = main
