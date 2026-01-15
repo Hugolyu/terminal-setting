@@ -95,7 +95,7 @@ ln -s ~/path/to/terminal-setting/zsh/.zshrc ~/.zshrc
 For OpenCode users, simply ask the AI to install:
 
 ```
-Please install terminal settings from ~/Projects/Opencode/terminal-setting
+Please install terminal settings from https://github.com/Hugolyu/terminal-setting
 ```
 
 The AI will:
