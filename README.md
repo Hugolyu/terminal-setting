@@ -1,6 +1,6 @@
 # Terminal Settings
 
-Hugo_lyu's terminal configuration repository. Contains optimized settings for zsh, neovim, vim, git, and fish.
+Hugo_lyu's terminal configuration repository. Contains optimized settings for macOS development environment.
 
 ## Preview
 
@@ -10,62 +10,57 @@ Hugo_lyu's terminal configuration repository. Contains optimized settings for zs
 
 ```
 terminal-setting/
-├── zsh/           # Zsh configuration
-│   ├── .zshrc
-│   ├── .zshenv
-│   └── starship.toml
-├── nvim/          # Neovim configuration
-│   ├── init.lua
-│   └── lua/
-│       └── plugins/
-│           ├── material.lua
-│           ├── monokai.lua
-│           ├── markdown-preview.lua
-│           ├── bufferline.lua
-│           ├── search.lua
-│           ├── ui.lua
-│           └── nvim-tree.lua
-├── vim/           # Vim configuration
-│   ├── .vimrc
-│   └── dracula/   # Dracula theme
-├── git/           # Git configuration
-│   └── .gitconfig
-├── fish/          # Fish configuration
-│   └── config.fish
-├── docs/          # Documentation
-└── install.sh     # Installation script
+├── zsh/              # Zsh configuration
+│   ├── .zshrc        # Main shell config with zinit plugins
+│   ├── .zshenv       # PATH and API keys
+│   └── .zprofile     # Homebrew and mirror config
+├── git/              # Git configuration
+│   └── .gitconfig    # Git aliases and settings
+├── fastfetch/        # System info display
+│   └── config.jsonc  # Fastfetch configuration
+├── nvim/             # Neovim configuration (see nvim-config repo)
+├── vim/              # Vim configuration
+├── fish/             # Fish configuration
+└── install.sh        # Installation script
 ```
 
 ## Features
 
 ### Zsh
-- **Plugins**: zsh-autosuggestions, fzf integration
-- **Prompt**: Starship with custom theme
-- **Aliases**: Custom ls aliases with color coding
-- **Research-friendly**: lsr function for colorized directory listings
 
-### Neovim
-- **Plugin Manager**: lazy.nvim
-- **Theme**: Material (with Monokai Pro as alternative)
+- **Plugin Manager**: [zinit](https://github.com/zdharma-continuum/zinit) with Turbo mode
 - **Plugins**:
-  - nvim-tree.lua (file explorer)
-  - telescope.nvim (fuzzy finder)
-  - bufferline.nvim (tab line)
-  - lualine.nvim (status line)
-  - indent-blankline.nvim
-  - grug-far.nvim
-  - markdown-preview.nvim
-
-### Vim
-- **Theme**: Dracula
-- **Features**: Line numbers, relative numbers, cursorline, syntax highlighting
+  - `zsh-users/zsh-syntax-highlighting` - Syntax highlighting
+  - `zsh-users/zsh-autosuggestions` - Command suggestions
+  - `zsh-users/zsh-completions` - Enhanced completions
+  - `Aloxaf/fzf-tab` - FZF-based tab completion
+- **Prompt**: Starship with OneDark theme
+- **Completions**: FZF key-bindings, Bun completions
+- **Aliases**: Custom ls aliases with color coding
+- **Research-friendly**: `lsr()` function for colorized directory listings
 
 ### Git
+
 - **LFS support**: Enabled
 - **User**: Hugo_lyu
-- **HTTP buffer**: 20MB
+- **Aliases**:
+  - `co` - checkout
+  - `br` - branch
+  - `st` - status
+  - `lg` - log with graph
+  - `last` - show last commit
+- **Performance**: `pull.rebase=false`, `fetch.prune=true`
+
+### Fastfetch
+
+- Custom ASCII logo
+- CPU temperature display
+- Memory usage (MiB)
+- Disk usage (root + home)
 
 ## Installation
+
+### Automated
 
 ```bash
 # Clone this repository
@@ -77,66 +72,97 @@ chmod +x install.sh
 ./install.sh
 ```
 
-Or manually:
+### Manual
 
 ```bash
 # Backup existing configurations
 mv ~/.zshrc ~/.zshrc.backup
-mv ~/.config/nvim ~/.config/nvim.backup
-# ... etc
+mv ~/.zshenv ~/.zshenv.backup
+mv ~/.zprofile ~/.zprofile.backup
+mv ~/.gitconfig ~/.gitconfig.backup
 
 # Create symlinks or copy files
 ln -s ~/path/to/terminal-setting/zsh/.zshrc ~/.zshrc
-# ... etc
+ln -s ~/path/to/terminal-setting/zsh/.zshenv ~/.zshenv
+ln -s ~/path/to/terminal-setting/zsh/.zprofile ~/.zprofile
+ln -s ~/path/to/terminal-setting/git/.gitconfig ~/.gitconfig
 ```
 
 ### OpenCode One-Click Install
 
-For OpenCode users, simply ask the AI to install:
+For OpenCode users, simply ask:
 
 ```
 Please install terminal settings from https://github.com/Hugolyu/terminal-setting
 ```
 
-The AI will:
-1. Run the `install.sh` script
-2. Backup existing configurations
-3. Symlink all configuration files to their proper locations
-4. Restart your terminal automatically
+The AI will run the install script and set up all configurations.
 
 ## Requirements
 
 ### macOS
+
 - Homebrew
 - zsh 5.0+
-- neovim 0.8+
-- starship
+- Neovim 0.8+
+- Starship
 - fzf
-- zsh-autosuggestions
-- lazy.nvim dependencies
+- zinit
 
 ### Optional
-- Anaconda/Miniconda/Mamba
+
+- Miniforge3 (Conda/Mamba)
 - Bun
 - R
 - Git LFS
 
+## Plugin Management
+
+### Update All Plugins
+
+```bash
+# Update zinit plugins
+zinit update
+
+# Update zinit itself
+zinit self-update
+
+# Update Homebrew packages
+brew update && brew upgrade
+```
+
+### Add New zinit Plugin
+
+Edit `~/.zshrc` and add:
+
+```zsh
+zi wait'1' for username/plugin-name
+```
+
 ## Customization
 
 ### Modify Starship Prompt
+
 Edit `zsh/starship.toml` to customize the prompt format.
 
-### Add Neovim Plugins
-Add new plugin specifications in `nvim/lua/plugins/` directory.
+### Modify PATH
 
-### Change Vim Theme
-The Dracula theme is included in `vim/dracula/`. To use a different theme, modify `vim/.vimrc`.
+Edit `zsh/.zshenv` to add/remove paths.
+
+### Add Git Alias
+
+Edit `git/.gitconfig` under `[alias]` section.
 
 ## Notes
 
-- API keys and sensitive information have been removed from the configuration files
-- Environment-specific paths (e.g., `/Users/lyu/`) may need to be adjusted for your system
-- Some features like conda/mamba initialization require the respective tools to be installed
+- API keys are included for personal use (replace with your own)
+- Environment-specific paths (e.g., `/Users/lyu/`) may need adjustment
+- Zinit plugins are loaded with Turbo mode for faster startup
+- Homebrew is prioritized in PATH to override system tools
+
+## Related Repositories
+
+- [nvim-config](https://github.com/Hugolyu/nvim-config) - Neovim configuration
 
 ## License
 

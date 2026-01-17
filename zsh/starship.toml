@@ -1,35 +1,48 @@
-# ========== 全局 ==========
-add_newline = true
+add_newline = false
 
-format = """
-$time   $conda$git_branch   [   🔬 R 4.5.2  ](fg:#abb2bf bg:#3b4048)
-$directory
-$character
-"""
+# OneDark color palette
+[palettes.onedark]
+blue = "#61afef"
+cyan = "#56b6c2"
+green = "#98c379"
+purple = "#c678dd"
+red = "#e06c75"
+yellow = "#e5c07b"
+gray = "#5c6370"
 
-# ========== 时间胶囊 ==========
+palette = "onedark"
+
+[username]
+disabled = false
+style_user = "bold white"
+
 [time]
 disabled = false
-time_format = "%H:%M:%S"
-format = "[   🕐 $time  ](fg:#abb2bf bg:#3b4048)"
+time_format = "%H:%M"
+style = "gray"
 
-# ========== conda 胶囊 ==========
+[directory]
+disabled = false
+truncation_symbol = "~/"
+style = "bold purple"
+
+[git_branch]
+disabled = false
+style = "bold blue"
+
+[git_status]
+disabled = false
+style = "bold cyan"
+
 [conda]
 disabled = false
-ignore_base = true
-format = "[   🐍 $environment  ](fg:#abb2bf bg:#2d3139)"
+ignore_base = false
+style = "bold green"
 
-# ========== git 胶囊 ==========
-[git_branch]
-format = "[   🌱 $branch  ](fg:#abb2bf bg:#2d3139)"
+[python]
+disabled = false
+style = "bold yellow"
 
-# ========== 路径胶囊 ==========
-[directory]
-format = "[   📂 $path  ](fg:#61afef bg:#3b4048)"
-truncation_length = 3
-truncation_symbol = "~/"
-
-# ========== 输入符 ==========
 [character]
 success_symbol = "➜ "
 error_symbol = "➜ "

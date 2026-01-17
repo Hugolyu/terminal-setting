@@ -6,12 +6,21 @@
 [user]
 	name = Hugo_lyu
 	email = 78303705+Hugolyu@users.noreply.github.com
-[safe]
-	directory = /opt/homebrew
-	directory = /opt/homebrew
-	directory = /opt/homebrew
-	directory = /opt/homebrew
 [http]
 	postBuffer = 20000000
 [init]
 	defaultBranch = main
+[safe]
+	directory = *
+[pull]
+	rebase = false
+[fetch]
+	prune = true
+[core]
+	editor = vim
+[alias]
+	co = checkout
+	br = branch
+	st = status
+	lg = log --oneline --graph --decorate
+	last = log -1 HEAD
